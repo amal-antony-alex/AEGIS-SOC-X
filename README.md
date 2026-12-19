@@ -66,16 +66,13 @@ for the analyst dashboard.
 This is an AI-assisted SOC prototype, not a replacement for a production
 SOC team or a fully autonomous incident-response platform.
 
-### Dashboard
 
-```{=html}
-<p align="center">
-```
-`<img src="docs/images/dashboard-overview.png" alt="Autonomous SOC Agent dashboard overview" width="49%">`{=html}
-`<img src="docs/images/incident-investigation.png" alt="SOC investigation interface" width="49%">`{=html}
-```{=html}
-</p>
-```
+## Dashboard
+
+![Autonomous SOC Agent dashboard overview](docs/images/dashboard-overview.png)
+
+![SOC investigation dashboard](docs/images/incident-investigation.png)
+
 ## Objectives
 
 1.  **Automate alert processing:** Ingest, normalize, deduplicate,
