@@ -52,6 +52,7 @@ const displayValue = value => {
   return String(value)
 }
 
+
 function App() {
   const dashboardRequestInFlight = useRef(false)
   const [nav, setNav] = useState('dashboard')
@@ -61,6 +62,33 @@ function App() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [reviewer, setReviewer] = useState('')
+  const [introVisible, setIntroVisible] = useState(true)
+  const [introProgress, setIntroProgress] = useState(0)
+
+  useEffect(() => {
+    const startedAt = Date.now()
+    const duration = 6200
+
+    const progressTimer = window.setInterval(() => {
+      const elapsed = Date.now() - startedAt
+      const progress = Math.min(100, Math.round((elapsed / duration) * 100))
+      setIntroProgress(progress)
+
+      if (progress >= 100) {
+        window.clearInterval(progressTimer)
+      }
+    }, 50)
+
+    const exitTimer = window.setTimeout(() => {
+      setIntroVisible(false)
+    }, 6800)
+
+    return () => {
+      window.clearInterval(progressTimer)
+      window.clearTimeout(exitTimer)
+    }
+  }, [])
+
 
   const [summary, setSummary] = useState(null)
   const [alerts, setAlerts] = useState([])
@@ -2029,9 +2057,56 @@ function App() {
 
   return (
     <div className="app">
+      {introVisible && (
+        <div className="aegis-intro" role="status" aria-label="AEGIS SOC-X initializing">
+          <div className="aegis-intro-content">
+            <div className="aegis-emblem">
+              <div className="aegis-emblem-ring aegis-ring-outer" />
+              <div className="aegis-emblem-ring aegis-ring-inner" />
+              <svg className="aegis-shield" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 5 53 16.5v24L32 57 11 40.5v-24L32 5Z" />
+                <path d="M32 16 44 23v15L32 47 20 38V23l12-7Z" />
+                <path d="m24 35 8-13 8 13M28 31h8" />
+              </svg>
+            </div>
+
+            <div className="aegis-wordmark">
+              <span>AEGIS </span><strong>SOC-X</strong>
+            </div>
+
+            <div className="aegis-tagline">WE WATCH. WE VERIFY.</div>
+
+            <div className="aegis-loader">
+              <div className="aegis-progress-track">
+                <div
+                  className="aegis-progress-fill"
+                  style={{ width: `${introProgress}%` }}
+                />
+              </div>
+              <div className="aegis-progress-meta">
+                <span>
+                  {introProgress < 25
+                    ? 'Initializing security environment'
+                    : introProgress < 50
+                      ? 'Preparing SOC intelligence modules'
+                      : introProgress < 75
+                        ? 'Establishing investigation services'
+                        : introProgress < 100
+                          ? 'Finalizing secure workspace'
+                          : 'SOC environment ready'}
+                </span>
+                <span>{introProgress}%</span>
+              </div>
+            </div>
+
+            <div className="aegis-intro-footer">AUTONOMOUS SECURITY OPERATIONS</div>
+          </div>
+        </div>
+      )}
+
       <header className="site-header">
         <div className="brand">
-          <span className="brand-text">SOC<strong>Agent</strong></span>
+          <span className="brand-text">AEGIS<strong> SOC-X</strong></span>
         </div>
         <nav className="nav" aria-label="Primary navigation">
           {navItems.map(item => (

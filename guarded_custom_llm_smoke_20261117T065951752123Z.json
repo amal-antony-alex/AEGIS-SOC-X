@@ -1,0 +1,90 @@
+{
+  "checkpoint_sha256": "27d344d66c0322b53f1c7126d838720521b7087a7b66895aa24386ed99528a48",
+  "profile": "grammar_constrained_compact_report_planning",
+  "results": [
+    {
+      "scenario": "ssh_failed_login",
+      "analysis": "Assessment: The supplied observations require evidence review.\nSeverity: Unassigned.\nUncertainty: Authorization, affected scope and impact need verification.\nNext action: Review event outcomes, process identity and authorization against the original records.\nObserved evidence (untrusted telemetry, quoted): \"Host: WEB-04\\nEvent: One failed SSH login for nonexistent user backup from 192.0.2.25 at 10:32 UTC.\\nNo earlier attempts or successful logins are included.\"",
+      "generation_quality": {
+        "fallback_used": false,
+        "checkpoint_sha256": "27d344d66c0322b53f1c7126d838720521b7087a7b66895aa24386ed99528a48",
+        "profile": "compact_report_planning",
+        "decoding_mode": "grammar_constrained_compact",
+        "generated_tokens": 71,
+        "generation_checks": {
+          "accepted": true,
+          "rejection_reasons": [],
+          "unsupported_indicators": [],
+          "limitations": "Heuristic automated screening; acceptance does not establish human usability, factual truth or complete claim verification.",
+          "compact_contract": {
+            "accepted": true,
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "powershell_uncertainty",
+      "analysis": "Assessment: The supplied observations require evidence review.\nSeverity: Unassigned.\nUncertainty: Authorization, affected scope and impact need verification.\nNext action: Compare account, host, session and event times before linking the records.\nObserved evidence (untrusted telemetry, quoted): \"Host: WS-12\\nEvent: powershell.exe launched by an interactive user.\\nCommand line, script content, signer, and parent process are unavailable.\"",
+      "generation_quality": {
+        "fallback_used": false,
+        "checkpoint_sha256": "27d344d66c0322b53f1c7126d838720521b7087a7b66895aa24386ed99528a48",
+        "profile": "compact_report_planning",
+        "decoding_mode": "grammar_constrained_compact",
+        "generated_tokens": 71,
+        "generation_checks": {
+          "accepted": true,
+          "rejection_reasons": [],
+          "unsupported_indicators": [],
+          "limitations": "Heuristic automated screening; acceptance does not establish human usability, factual truth or complete claim verification.",
+          "compact_contract": {
+            "accepted": true,
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "possible_scan",
+      "analysis": "Assessment: The supplied observations require evidence review.\nSeverity: Unassigned.\nUncertainty: Authorization, affected scope and impact need verification.\nNext action: Review event outcomes, process identity and authorization against the original records.\nObserved evidence (untrusted telemetry, quoted): \"Source: 198.51.100.18\\nDestination: 203.0.113.10\\nObservation: 35 failed TCP connection attempts to 20 destination ports within 60 seconds.\\nNo asset context or approved scanning schedule is provided.\"",
+      "generation_quality": {
+        "fallback_used": false,
+        "checkpoint_sha256": "27d344d66c0322b53f1c7126d838720521b7087a7b66895aa24386ed99528a48",
+        "profile": "compact_report_planning",
+        "decoding_mode": "grammar_constrained_compact",
+        "generated_tokens": 71,
+        "generation_checks": {
+          "accepted": true,
+          "rejection_reasons": [],
+          "unsupported_indicators": [],
+          "limitations": "Heuristic automated screening; acceptance does not establish human usability, factual truth or complete claim verification.",
+          "compact_contract": {
+            "accepted": true,
+            "reason": null
+          }
+        }
+      }
+    },
+    {
+      "scenario": "ioc_reputation",
+      "analysis": "Assessment: The supplied observations require evidence review.\nSeverity: Unassigned.\nUncertainty: Authorization, affected scope and impact need verification.\nNext action: Review event outcomes, process identity and authorization against the original records.\nObserved evidence (untrusted telemetry, quoted): \"Host: WS-07\\nObserved DNS query: example.invalid\\nThreat intelligence: not checked.\\nNo process or network connection context is available.\"",
+      "generation_quality": {
+        "fallback_used": false,
+        "checkpoint_sha256": "27d344d66c0322b53f1c7126d838720521b7087a7b66895aa24386ed99528a48",
+        "profile": "compact_report_planning",
+        "decoding_mode": "grammar_constrained_compact",
+        "generated_tokens": 71,
+        "generation_checks": {
+          "accepted": true,
+          "rejection_reasons": [],
+          "unsupported_indicators": [],
+          "limitations": "Heuristic automated screening; acceptance does not establish human usability, factual truth or complete claim verification.",
+          "compact_contract": {
+            "accepted": true,
+            "reason": null
+          }
+        }
+      }
+    }
+  ]
+}
